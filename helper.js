@@ -1,9 +1,12 @@
 const fs = require("fs")
-function cleanfile() {
-    let y = fs.readFile('a.txt', 'utf-8')
-    console.log(y.trim())
+function gather(resolve) {
+    setTimeout(resolve, 4000)
 }
-function promisified_read(arg) {
-    return new promises(arg => setTimeout(arg))
+function runit(gather) {
+    return new Promise(gather)
 }
-promisified_read(10000).then(cleanfile)
+function print_it(contents) {
+    console.log(contents)
+}
+const p = runit()
+p.then(print_it)
