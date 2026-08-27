@@ -1,12 +1,12 @@
 const fs = require("fs")
-function gather(resolve) {
-    setTimeout(resolve, 4000)
+function firstcall(send_it) {
+    fs.readFile('a.txt', 'utf-8'){
+        let x =
+    }
+    fs.readFile('b.txt', 'utf-s'){
+        let y =
+    }
 }
-function runit(gather) {
-    return new Promise(gather)
+function p() {
+    return new Promise(firstcall)
 }
-function print_it(contents) {
-    console.log(contents)
-}
-const p = runit()
-p.then(print_it)
