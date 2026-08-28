@@ -1,6 +1,6 @@
-export type VotingType = "single" | "Ranked" | "Multiple"
+export type VotingType = 'single' | 'multiple' | 'ranked';
 
-export interface pollOption {
+export interface PollOption {
     id: string;
     text: string;
     votes: number;
@@ -8,13 +8,13 @@ export interface pollOption {
 
 export interface AIAnalysis {
     summary: string;
-    KeyArgumentsForWinner: string[];
-    SentimentBreakdown: {
-        poistive: number;
+    keyArgumentsForWinner: string[];
+    sentimentBreakdown: {
+        positive: number;
         neutral: number;
         critical: number;
     };
-    anamolyFlag?: boolean;
+    anomalyFlag?: boolean;
 }
 
 export interface Poll {
@@ -23,7 +23,7 @@ export interface Poll {
     description: string;
     category: string;
     votingType: VotingType;
-    options: pollOption[];
+    options: PollOption[];
     totalVotes: number;
     createdAt: string;
     expiresAt?: string;
@@ -32,8 +32,8 @@ export interface Poll {
 }
 
 export interface VoteSubmission {
-    pollID: string;
-    selectedOptinIds: string[];
-    rankedOPtionIDs: string[];
-    voterReason: string;
+    pollId: string;
+    selectedOptionIds: string[];
+    rankedOptionIds?: string[];
+    voterReason?: string;
 }
