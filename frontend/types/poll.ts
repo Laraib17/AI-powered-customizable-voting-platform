@@ -8,13 +8,13 @@ export interface pollOption {
 
 export interface AIAnalysis {
     summary: string;
-    KeyArgumentsForWinner: String[];
+    KeyArgumentsForWinner: string[];
     SentimentBreakdown: {
         poistive: number;
         neutral: number;
         critical: number;
     };
-    anamolyFlag?: Boolean;
+    anamolyFlag?: boolean;
 }
 
 export interface Poll {
